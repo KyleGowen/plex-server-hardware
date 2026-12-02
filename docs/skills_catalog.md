@@ -54,6 +54,12 @@ The active Codex automation `weekly-plex-ecosystem-updates` runs every Monday at
 
 Checks may run concurrently, but Docker Desktop updates must complete before container mutations and writes to `docs/service_versions.json` must be serialized. After all apply runs finish, the coordinator batches service-document edits and official release-note lookups for changed application versions only. The final report contains one row per service with current application and image identity, `No` or `old -> new` upgrade status, and official upstream release notes for versions actually installed. See `docs/weekly_service_update_automation.md` for the complete execution, reporting, and maintenance contract.
 
+## Scheduled Thermal Evidence Rollup
+
+The active Codex automation `biweekly-thermal-evidence-rollup` runs every other Monday at 4:00 AM in the local `C:\plex-server` project, beginning 2026-12-07. It invokes `summarize-thermal-evidence`, appends compact findings only when new closed captures exist, commits and pushes the summary, and then deletes only exact processed files whose markers and remote commit pass every verification gate.
+
+Older unreviewed evidence, active files, changed files, metadata, and `latest-sensors.json` remain outside its deletion scope. See `docs/biweekly_thermal_evidence_automation.md` for the complete contract.
+
 ## Project Skill Rules
 
 - Read-only skills must not trigger searches, downloads, imports, refreshes, deletes, moves, torrent actions, or path repairs.

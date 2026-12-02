@@ -93,6 +93,12 @@ Run a one-shot logger sample:
 PowerShell -NoProfile -ExecutionPolicy Bypass -File C:\plex-server\tools\thermal-logger\start-libre-thermal-logger.ps1 -Once
 ```
 
+## Evidence Retention And Rollup
+
+The active Codex automation `biweekly-thermal-evidence-rollup` processes newly closed thermal CSV files every other Monday at 4:00 AM, appends compact findings to the committed summary, and deletes only exact marker-authorized CSV/JSONL pairs after the summary commit is verified on `origin/main`.
+
+See [biweekly_thermal_evidence_automation.md](biweekly_thermal_evidence_automation.md) for the schedule, transaction, baseline, deletion contract, recovery behavior, and maintenance requirements. Manual deletion is not part of normal logger operation.
+
 ## Post-Crash Agent Checklist
 
 - Check `C:\plex-server\docs\crash_logs\thermal` for the newest `libre-sensors-*.csv` or `libre-sensors-*.jsonl`.

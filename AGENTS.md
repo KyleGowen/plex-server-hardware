@@ -81,6 +81,7 @@ Still require explicit user confirmation for destructive storage actions, Plex l
 - For exact add requests where title, year, and media type are already clear, try the Arr lookup helper first and escalate to `media-internet-search` only if matching is ambiguous or not confident.
 - Use `add-media-to-plex` only when the user explicitly asks to add, search, download, monitor, or request local media acquisition.
 - Use `plex-collection-curator` for collection audit/create/fill/poster work, choosing the smallest mode implied by the request.
+- For biweekly thermal evidence consolidation or questions about its scheduled task, use `summarize-thermal-evidence` and `docs/biweekly_thermal_evidence_automation.md`. Raw deletion is allowed only after exact processed markers are committed, pushed, and verified on `origin/main`.
 - For an ecosystem-wide update sweep or questions about the Monday task, use `docs/weekly_service_update_automation.md`. Run all twelve update skills, preserve its Docker Desktop and shared-ledger serialization barriers, and use its report contract.
 
 ## Sonarr And Radarr Rules

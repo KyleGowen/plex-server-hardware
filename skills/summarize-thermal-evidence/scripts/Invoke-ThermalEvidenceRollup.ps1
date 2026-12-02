@@ -234,7 +234,8 @@ $allCsv = @(Get-ChildItem -LiteralPath $thermalRoot -Filter "libre-sensors-*.csv
 $active = @($allCsv | Where-Object { $_.LastWriteTime -gt $stableBefore })
 $preBaseline = @($allCsv | Where-Object {
     $_.Name -match '^libre-sensors-(\d{8})-' -and
-    [datetime]::ParseExact($matches[1], 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture) -le $baselineCaptureDate
+    [datetime]::ParseExact($matches[1], 'yyyyMMdd', [Globalization.CultureInfo]::InvariantCulture) -le $baselineCaptureDate -and
+    -not $markers.ContainsKey($_.Name)
 })
 $eligible = @()
 foreach ($csv in $allCsv) {
