@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cleanup Temp Installers"
+  short_description: "Remove stale installer payloads from known Temp caches"
+  default_prompt: "Use $cleanup-temp-installers to delete stale temporary installer payloads and report what was removed."
+policy:
+  allow_implicit_invocation: true

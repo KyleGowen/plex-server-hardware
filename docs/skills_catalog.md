@@ -15,6 +15,7 @@ Catalog the skills available for this project and what they can do. Use this fil
 | `media-internet-search` | `tools/codex-skills/media-internet-search` and installed at `C:\Users\Kyle\.codex\skills\media-internet-search` | Read-only | Ambiguous/current/future media facts, collections, chronology, remake/reboot risk, or sourced public verification | Uses the fewest authoritative public sources needed and hands back compact findings |
 | `overnight-media-audit` | `tools/codex-skills/overnight-media-audit` and installed at `C:\Users\Kyle\.codex\skills\overnight-media-audit` | Read-only | User asks what downloaded, completed, imported, or got stuck overnight | Runs the bundled script in compact capped mode, reporting imports, qBittorrent completions, and blockers for a time window |
 | `summarize-thermal-evidence` | `skills/summarize-thermal-evidence` and installed at `C:\Users\Kyle\.codex\skills\summarize-thermal-evidence` | Appends a committed summary, then deletes only verified processed raw logs | Scheduled biweekly thermal-evidence rollup or an explicit request to consolidate thermal logs | Analyzes closed CSV captures, records compact temperature/crash-correlation findings, commits and pushes the summary, then removes only hash-marked CSV/JSONL pairs |
+| `cleanup-temp-installers` | `skills/cleanup-temp-installers` and installed at `C:\Users\Kyle\.codex\skills\cleanup-temp-installers` | Deletes stale installer payloads from fixed Temp cache roots | Scheduled monthly cleanup or an explicit request to remove abandoned WinGet/Docker Desktop installer downloads | Applies a 24-hour age gate, skips locked files, and reports every deletion and its size in a Markdown table |
 | `add-media-to-plex` | `tools/codex-skills/add-media-to-plex` and installed at `C:\Users\Kyle\.codex\skills\add-media-to-plex` | Mutates Arr state and can trigger searches | User asks to add/search/download a movie or show for Plex | Uses Radarr/Sonarr helper lookup first, compact output by default, and deeper queue detail only for troubleshooting |
 | `plex-collection-curator` | `skills/plex-collection-curator` and installed at `C:\Users\Kyle\.codex\skills\plex-collection-curator` | Mutates Plex/Arr only in selected modes | User asks to audit, create, update, fill, or posterize a Plex collection | Chooses the smallest mode implied by wording; complete mode only when explicitly requested |
 
@@ -59,6 +60,12 @@ Checks may run concurrently, but Docker Desktop updates must complete before con
 The active Codex automation `biweekly-thermal-evidence-rollup` runs every other Monday at 4:00 AM in the local `C:\plex-server` project, beginning 2026-12-07. It invokes `summarize-thermal-evidence`, appends compact findings only when new closed captures exist, commits and pushes the summary, and then deletes only exact processed files whose markers and remote commit pass every verification gate.
 
 Older unreviewed evidence, active files, changed files, metadata, and `latest-sensors.json` remain outside its deletion scope. See `docs/biweekly_thermal_evidence_automation.md` for the complete contract.
+
+## Scheduled Temp Installer Cleanup
+
+The active Codex automation `monthly-temp-installer-cleanup` runs at 5:00 AM local time on the first day of every month in `C:\plex-server`. It invokes `cleanup-temp-installers`, deletes only installer payloads at least 24 hours old from the skill's fixed WinGet and Docker Desktop Temp cache roots, and returns a table containing every deleted file and its size.
+
+General Temp content, application data, Docker data, Plex data, media, and Windows package caches remain outside its scope. See `docs/monthly_temp_installer_cleanup_automation.md` for the complete contract.
 
 ## Project Skill Rules
 
@@ -121,6 +128,7 @@ Older unreviewed evidence, active files, changed files, metadata, and `latest-se
   - `tools\codex-skills\media-internet-search` -> `C:\Users\Kyle\.codex\skills\media-internet-search`
   - `tools\codex-skills\overnight-media-audit` -> `C:\Users\Kyle\.codex\skills\overnight-media-audit`
   - `skills\summarize-thermal-evidence` -> `C:\Users\Kyle\.codex\skills\summarize-thermal-evidence`
+  - `skills\cleanup-temp-installers` -> `C:\Users\Kyle\.codex\skills\cleanup-temp-installers`
   - `skills\update-plex-media-server` -> `C:\Users\Kyle\.codex\skills\update-plex-media-server`
   - `skills\update-qbittorrent` -> `C:\Users\Kyle\.codex\skills\update-qbittorrent`
   - `skills\update-docker-desktop` -> `C:\Users\Kyle\.codex\skills\update-docker-desktop`

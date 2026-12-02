@@ -9,8 +9,8 @@ Docker Desktop supplies the Windows-hosted Docker engine used by the containeriz
 | Item | Value |
 |---|---|
 | Deployment | Native Windows runtime |
-| Docker Desktop version | `4.95.0` |
-| Docker Engine version | `29.8.2` |
+| Docker Desktop version | `4.101.0` |
+| Docker Engine version | `29.10.1` |
 | Release channel | Stable |
 | Package ID | `Docker.DockerDesktop` |
 | Compose project | `plex-media-stack` |
@@ -25,6 +25,13 @@ Docker Desktop supplies the Windows-hosted Docker engine used by the containeriz
 - Keep the optional `legacy-jackett` profile disabled unless it is intentionally needed.
 
 ## Update History
+
+### 2026-12-02
+
+- Removed Docker objects not required by the running Plex ecosystem: unused images, two stopped containers, unused networks, build cache, and unreferenced volumes. The retained state is 11 running containers, 11 required images, two referenced volumes, and zero reclaimable Docker objects.
+- WinGet installed Docker Desktop `4.101.0` over `4.95.0`; the installed engine is `29.10.1`.
+- Verified `I:\torrentfiles`, native qBittorrent save paths, and `/downloads` inside Sonarr, Radarr, and Unpackerr after the Docker restart. The complete stack health check passed with 70 PASS, 5 INFO, 1 SKIP, and no warnings or failures.
+- [Official release notes](https://docs.docker.com/desktop/release-notes/#41010): Docker VMM is generally available, Docker Engine is updated to `29.10.1`, and the release fixes hidden containers/images after the 4.100 update.
 
 ### 2026-10-17
 

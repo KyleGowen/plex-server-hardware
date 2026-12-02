@@ -1,6 +1,6 @@
 ﻿{
     "schema_version":  2,
-    "updated_at":  "2026-12-02T09:06:07.2434805-08:00",
+    "updated_at":  "2026-12-02T10:41:56.5713329-08:00",
     "services":  {
                      "plex":  {
                                   "deployment":  "native-windows",
@@ -35,18 +35,18 @@
                      "docker-desktop":  {
                                             "deployment":  "native-windows-runtime",
                                             "release_channel":  "stable",
-                                            "installed_version":  "4.95.0",
-                                            "engine_version":  "29.8.2",
+                                            "installed_version":  "4.101.0",
+                                            "engine_version":  "29.10.1",
                                             "image":  null,
                                             "image_digest":  null,
-                                            "attempted_version":  "4.101.0",
-                                            "last_checked_at":  "2026-12-02T08:56:21.4438047-08:00",
-                                            "last_successful_check_at":  "2026-10-19T02:04:00.5694213-07:00",
-                                            "last_updated_at":  "2026-09-03",
-                                            "last_result":  "failed",
-                                            "last_error":  "winget failed with exit code -1978335226 (package version 4.101.0, installer exit 8).",
-                                            "failure_signature":  "winget failed with exit code -1978335226 (package version \u003ctarget\u003e, installer exit 8).",
-                                            "consecutive_failures":  1
+                                            "attempted_version":  null,
+                                            "last_checked_at":  "2026-12-02T10:41:56.5713329-08:00",
+                                            "last_successful_check_at":  "2026-12-02T10:41:56.5713329-08:00",
+                                            "last_updated_at":  "2026-12-02T10:41:56.5713329-08:00",
+                                            "last_result":  "updated",
+                                            "last_error":  "",
+                                            "failure_signature":  null,
+                                            "consecutive_failures":  0
                                         },
                      "sonarr":  {
                                     "deployment":  "docker",
