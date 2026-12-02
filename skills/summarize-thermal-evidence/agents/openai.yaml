@@ -1,0 +1,7 @@
+interface:
+  display_name: "Summarize Thermal Evidence"
+  short_description: "Roll up thermal logs and safely remove processed evidence"
+  default_prompt: "Use $summarize-thermal-evidence to process new thermal crash logs and update the committed summary."
+policy:
+  allow_implicit_invocation: true
+

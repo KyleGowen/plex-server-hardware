@@ -1,8 +1,8 @@
-# Thermal Evidence Summary: 2026-10-02 Through 2026-11-17
+# Thermal Evidence Summary Log
 
 ## Purpose And Disposition
 
-This compact record preserves the useful findings from recent raw thermal evidence before a separate retention process is designed. The review was performed on 2026-12-02 and covered every available capture dated on or after 2026-10-02.
+This compact record preserves useful findings from raw thermal evidence before processed files are removed. The baseline review was performed on 2026-12-02 and covered every available capture dated on or after 2026-10-02 through the last capture on 2026-11-17. Later biweekly findings are appended below.
 
 The raw files were **not deleted, moved, compressed, or modified** during this review. They remain under `docs/crash_logs/thermal/` and are still excluded from git.
 
@@ -81,3 +81,19 @@ The worst simultaneous drive sample was verified at 2026-10-15 21:14:22 PDT. The
 3. CPU cooling was also inadequate or its telemetry path requires validation: a hottest-core average near 91 C at only 8.9% average total CPU load is abnormal.
 4. GPU cooling was active—the fan never appeared stopped—but the hotspot still remained at or above 80 C for most of the captured period.
 5. A future validation pass should use a much smaller rolling or bucketed dataset after airflow remediation, preserving summaries rather than duplicate multi-gigabyte CSV and JSONL streams.
+
+## Processed Raw Evidence Manifest
+
+The baseline review processed the following 11 CSV files and their same-stem JSONL copies. These exact markers authorize the recurring workflow to delete only these verified raw files after this updated summary and the workflow skill are committed and pushed. Older evidence is not marked, was not included in the baseline review, and must not be deleted by this workflow.
+
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261014-094748-1b268618.csv" sha256="5223FC3927D174D72066C3E4023B5089B8D28B2B2E733854548FB518711AA9C4" jsonl="libre-sensors-20261014-094748-1b268618.jsonl" jsonl_length="1467585123" jsonl_mtime_utc="2026-10-15T16:47:49.7240637Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261015-094749-1b268618.csv" sha256="395A2FEBB7F5BB5C441D04B51743EC4E24815A957D8A1CB50DCCA845EE194BB1" jsonl="libre-sensors-20261015-094749-1b268618.jsonl" jsonl_length="1475795515" jsonl_mtime_utc="2026-10-16T16:47:51.7619584Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261016-094751-1b268618.csv" sha256="5FEDCDCA5494BF7209CDF78E184DF1B79567D866AA41AD5B3582A1CA28F2C99B" jsonl="libre-sensors-20261016-094751-1b268618.jsonl" jsonl_length="1477600507" jsonl_mtime_utc="2026-10-17T16:47:53.6504600Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261017-094753-1b268618.csv" sha256="AF99558BF81B673E4EB0F223B8120D6F41EA9B6F2F763F6F0709D7ABDD063F0E" jsonl="libre-sensors-20261017-094753-1b268618.jsonl" jsonl_length="0" jsonl_mtime_utc="2026-10-17T16:47:53.6691975Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261111-080018-5334ae3b.csv" sha256="4CD53CF83A3036A0346527485E0E6C226C01AA8AE68EC1C32319A76ABE372A94" jsonl="libre-sensors-20261111-080018-5334ae3b.jsonl" jsonl_length="1642668593" jsonl_mtime_utc="2026-11-12T16:00:19.3683212Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261112-080019-5334ae3b.csv" sha256="B4208EF4E2E0E3D2A416DD5AD853A428398C537594E7D21F7172004E0C2EFF13" jsonl="libre-sensors-20261112-080019-5334ae3b.jsonl" jsonl_length="1643335923" jsonl_mtime_utc="2026-11-13T16:00:21.6796450Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261113-080021-5334ae3b.csv" sha256="682CED3FAA12856D4E77F77E174DD8C68C2FEF62EDA13B60532C38390F1CB23E" jsonl="libre-sensors-20261113-080021-5334ae3b.jsonl" jsonl_length="1603592778" jsonl_mtime_utc="2026-11-14T15:25:42.1879198Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261114-202118-f83cb189.csv" sha256="5FCDFF3202E22F899382C41938787821ACACAD8F6508FC659B5E6E320731FC59" jsonl="libre-sensors-20261114-202118-f83cb189.jsonl" jsonl_length="1477204428" jsonl_mtime_utc="2026-11-16T04:21:19.7394610Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261115-202119-f83cb189.csv" sha256="561ACB0D2BF24DC677FD521E61EC75B2305252C3CDE6AE678A3CFB44CFAA97D9" jsonl="libre-sensors-20261115-202119-f83cb189.jsonl" jsonl_length="1466410936" jsonl_mtime_utc="2026-11-17T04:21:20.3471343Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261116-202120-f83cb189.csv" sha256="5DA49730F2E322D71DD72DF9C1E6C890CE55162A93554A3016DD70DF5930CC0E" jsonl="libre-sensors-20261116-202120-f83cb189.jsonl" jsonl_length="1459420653" jsonl_mtime_utc="2026-11-18T04:21:21.9506924Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261117-202121-f83cb189.csv" sha256="5B9CA8832E41EBBA65B8B26E07729E5BD3D89F89472C89E814A4151C623064BF" jsonl="libre-sensors-20261117-202121-f83cb189.jsonl" jsonl_length="34917" jsonl_mtime_utc="2026-11-18T04:21:24.4615710Z" -->
