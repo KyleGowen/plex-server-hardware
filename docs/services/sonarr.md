@@ -11,7 +11,7 @@ Sonarr manages TV series acquisition and imports. It monitors series, evaluates 
 | Deployment | Docker container |
 | Container name | `sonarr` |
 | Image | `lscr.io/linuxserver/sonarr:latest` |
-| Current version | `4.0.20.3014` (`4.0.20.3014-ls326`) |
+| Current version | `4.0.20.3014` (`4.0.20.3014-ls7`) |
 | Compose file | `C:\plex-server\docker-compose.media.yml` |
 | Config path | `C:\media-stack\config\sonarr` |
 | Web UI | `http://localhost:8989` |
@@ -91,6 +91,46 @@ Invoke-RestMethod -Method Get -Uri 'http://127.0.0.1:8989/api/v3/command' -Heade
 ```
 
 ## Update History
+
+### 2026-11-30
+
+- Refreshed image build `4.0.20.3014-ls6` to `4.0.20.3014-ls7`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-23
+
+- Refreshed image build `4.0.20.3014-ls5` to `4.0.20.3014-ls6`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-16
+
+- Refreshed image build `4.0.20.3014-ls4` to `4.0.20.3014-ls5`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-09
+
+- Refreshed image build `4.0.20.3014-ls2` to `4.0.20.3014-ls4`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-02
+
+- Refreshed image build `4.0.20.3014-ls1` to `4.0.20.3014-ls2`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-26
+
+- Refreshed image build `4.0.20.3014-ls329` to `4.0.20.3014-ls1`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-17
+
+- Refreshed image build `4.0.20.3014-ls327` to `4.0.20.3014-ls329`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-12
+
+- Refreshed image build `4.0.20.3014-ls326` to `4.0.20.3014-ls327`; application version remained `4.0.20.3014`. Recreated only Sonarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
 
 ### 2026-09-28
 

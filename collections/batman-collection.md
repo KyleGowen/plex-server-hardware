@@ -1,7 +1,7 @@
 # Batman Collection
 
 **Created at:** 2026-05-28  
-**Updated at:** 2026-06-05
+**Updated at:** 2026-10-17
 
 **Plex records:**
 - Movies: rating key 22566; 29 items; Plex updated 2026-05-28.
@@ -44,7 +44,29 @@
 
 | Movie | Year | Status / Notes |
 |---|---:|---|
-| Unknown |  | No current, explicitly supported missing-movie fact was found in this first pass. |
+| Batman & Mr. Freeze: SubZero | 1998 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman: Mystery of the Batwoman | 2003 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Superman/Batman: Public Enemies | 2009 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Superman/Batman: Apocalypse | 2010 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman: The Dark Knight Returns, Part 1 | 2012 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman: The Dark Knight Returns, Part 2 | 2013 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| LEGO Batman: The Movie - DC Super Heroes Unite | 2013 | Missing from Plex and Radarr; excluded from the 2026-10-17 fill at the user's request. |
+| Son of Batman | 2014 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman vs. Robin | 2015 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman Unlimited: Animal Instincts | 2015 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman Unlimited: Monster Mayhem | 2015 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman: Bad Blood | 2016 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman Unlimited: Mechs vs. Mutants | 2016 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman: Return of the Caped Crusaders | 2016 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Scooby-Doo & Batman: The Brave and the Bold | 2018 | Missing from Plex and Radarr; excluded from the 2026-10-17 fill at the user's request. |
+| Batman Ninja | 2018 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| LEGO DC Batman: Family Matters | 2019 | Missing from Plex and Radarr; excluded from the 2026-10-17 fill at the user's request. |
+| Batman and Superman: Battle of the Super Sons | 2022 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Batman: The Doom That Came to Gotham | 2023 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Merry Little Batman | 2023 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+| Aztec Batman: Clash of Empires | 2025 | Missing from Plex; added to Radarr and monitored; search completed with no release grabbed on 2026-10-17. |
+
+Audit scope: released, full-length animated Batman films in DC's official September 2025 guide, plus the released 2026 `Batman: Knightfall - Part 1: Knightfall`. Shorts, repackaged TV episodes, and ensemble films where Batman is not a lead were excluded. `Batman: Assault on Arkham` (2014) and `Batman: Knightfall - Part 1: Knightfall` (2026) are present in Plex but are not current members of this collection.
 
 ### Blacklisted Movies
 
@@ -74,7 +96,7 @@
 
 | Type | Title | Year | Status | Notes |
 |---|---|---:|---|---|
-| Unknown |  |  |  | No collection-specific waiting item was conclusively established in this first pass. |
+| Movie | 18 approved non-LEGO/non-Scooby titles | 1998-2025 | Monitored in Radarr; no file | A combined Radarr search completed on 2026-10-17 with zero releases grabbed. |
 
 ### Poster Set
 

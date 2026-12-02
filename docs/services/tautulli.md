@@ -11,7 +11,7 @@ Tautulli is the Plex monitoring and history companion. It records active streams
 | Deployment | Docker container |
 | Container name | `tautulli` |
 | Image | `lscr.io/linuxserver/tautulli:latest` |
-| Current version | `2.18.2` (`v2.18.2-ls246`) |
+| Current version | `2.19.1` (`v2.19.1-ls253`) |
 | Compose file | `C:\plex-server\docker-compose.media.yml` |
 | Config path | `C:\media-stack\config\tautulli` |
 | Web UI | `http://localhost:8181` |
@@ -84,6 +84,41 @@ Safe first-run order:
 - [ ] Decide whether any notifications are desired; if yes, document the destination without committing notification tokens.
 
 ## Update History
+
+### 2026-11-30
+
+- Refreshed image build `v2.19.1-ls252` to `v2.19.1-ls253`; application version remained `v2.19.1`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-16
+
+- Updated Tautulli from `v2.18.2-ls251` to `v2.19.1-ls252`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- [Official v2.19.0 notes](https://github.com/Tautulli/Tautulli/releases/tag/v2.19.0) add archived-user/library history, newsletter and notification options, API/UI improvements, database optimizations, password hardening, and fixes for SSRF, CSRF, command injection, and unsafe UI rendering; Python 3.11 is now the minimum. [v2.19.1](https://github.com/Tautulli/Tautulli/releases/tag/v2.19.1) fixes Snap startup.
+
+### 2026-11-09
+
+- Refreshed image build `v2.18.2-ls250` to `v2.18.2-ls251`; application version remained `v2.18.2`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-02
+
+- Refreshed image build `v2.18.2-ls249` to `v2.18.2-ls250`; application version remained `v2.18.2`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-26
+
+- Refreshed image build `v2.18.2-ls248` to `v2.18.2-ls249`; application version remained `v2.18.2`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-17
+
+- Refreshed image build `v2.18.2-ls247` to `v2.18.2-ls248`; application version remained `v2.18.2`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-12
+
+- Refreshed image build `v2.18.2-ls246` to `v2.18.2-ls247`; application version remained `v2.18.2`. Recreated only Tautulli and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
 
 ### 2026-10-05
 

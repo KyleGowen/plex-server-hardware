@@ -11,7 +11,7 @@ Prowlarr is the active indexer manager for the Docker media stack. It stores tra
 | Deployment | Docker container |
 | Container name | `prowlarr` |
 | Image | `lscr.io/linuxserver/prowlarr:latest` |
-| Current version | `2.6.5.5623` (`2.6.5.5623-ls162`) |
+| Current version | `3.1.0.5799` (`3.1.0.5799-ls170`) |
 | Compose file | `C:\plex-server\docker-compose.media.yml` |
 | Config path | `C:\media-stack\config\prowlarr` |
 | Web UI | `http://localhost:9696` |
@@ -56,6 +56,47 @@ Prowlarr is the active indexer manager for the Docker media stack. It stores tra
 - Detailed outage notes are in `docs/indexer_outage_2026-05-31.md`.
 
 ## Update History
+
+### 2026-11-30
+
+- Updated Prowlarr from `3.0.2.5780-ls169` to `3.1.0.5799-ls170`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- [Official release notes](https://github.com/Prowlarr/Prowlarr/releases/tag/v3.1.0.5799) add per-indexer query timeouts and asynchronous history handling, fix numeric-title parsing for MyAnonamouse and multi-category Cardigann definitions, and update translations and dependencies.
+
+### 2026-11-23
+
+- Updated Prowlarr from `2.7.0.5723-ls168` to `3.0.2.5780-ls169`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- [Official release notes](https://github.com/Prowlarr/Prowlarr/releases/tag/v3.0.2.5780) cover the .NET 10 and minimum PostgreSQL 15 baselines, qBittorrent rejected-grab handling, API-key cleansing in JSON-escaped log data, JSON/indexer parsing improvements, ZFS reflink support, and a new Anthelion Torznab preset.
+
+### 2026-11-16
+
+- Refreshed image build `2.7.0.5723-ls167` to `2.7.0.5723-ls168`; application version remained `2.7.0.5723`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+- SpeedCD searches remained functional while torrent grabs were blocked by an account-side download restriction. After the restriction was cleared, a Prowlarr-proxied validation returned `application/x-bittorrent` bencoded data and Sonarr successfully handed five `Saturday Night Live` S52 downloads to native qBittorrent.
+
+### 2026-11-09
+
+- Refreshed image build `2.7.0.5723-ls166` to `2.7.0.5723-ls167`; application version remained `2.7.0.5723`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-02
+
+- Updated Prowlarr from `2.6.5.5623-ls165` to `2.7.0.5723-ls166`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- [Official release notes](https://github.com/Prowlarr/Prowlarr/releases/tag/v2.7.0.5723): fixes wildcard IP addresses in allowed hosts, raises the AvistaZ rate limit, adds BroadcasTheNet IMDb search, periodically clears expired cache entries, and adds Cardigann base64-decode filter support.
+
+### 2026-10-26
+
+- Refreshed image build `2.6.5.5623-ls164` to `2.6.5.5623-ls165`; application version remained `2.6.5.5623`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-19
+
+- Refreshed image build `2.6.5.5623-ls163` to `2.6.5.5623-ls164`; application version remained `2.6.5.5623`. Recreated only Prowlarr and passed service and stack health verification; the final ledger read-back recorded the current image.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-12
+
+- Refreshed image build `2.6.5.5623-ls162` to `2.6.5.5623-ls163`; application version remained `2.6.5.5623`. Recreated only Prowlarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
 
 ### 2026-09-28
 

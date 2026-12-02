@@ -35,9 +35,18 @@ function Get-LatestRelease {
     return $release
 }
 
-function Get-CoreVersion {
+function Get-PlexComparableVersion {
     param([string]$Version)
-    return ($Version -split "-", 2)[0]
+    $value = $Version.Trim()
+    if ($value -notmatch '^(?<numeric>\d+(?:\.\d+){3})(?:-[A-Za-z0-9]+)?$') {
+        throw "Plex reported an unrecognized version format."
+    }
+    return $Matches.numeric
+}
+
+function Test-PlexVersionMatch {
+    param([string]$ActualVersion, [string]$ExpectedVersion)
+    return (Get-PlexComparableVersion $ActualVersion) -eq (Get-PlexComparableVersion $ExpectedVersion)
 }
 
 function Assert-NoActiveStreams {
@@ -53,17 +62,20 @@ function Assert-NoActiveStreams {
 function Wait-ForPlex {
     param([string]$ExpectedVersion)
     $deadline = [DateTime]::UtcNow.AddMinutes(3)
+    $lastObservedVersion = $null
     do {
         try {
             [xml]$identity = (Invoke-WebRequest -Uri $IdentityUri -UseBasicParsing -TimeoutSec 10).Content
             $actual = [string]$identity.MediaContainer.version
-            if ((Get-CoreVersion $actual) -eq (Get-CoreVersion $ExpectedVersion)) { return $actual }
+            if ($actual) { $lastObservedVersion = $actual }
+            if ($actual -and (Test-PlexVersionMatch -ActualVersion $actual -ExpectedVersion $ExpectedVersion)) { return $actual }
         } catch {
             # Plex may still be starting.
         }
         Start-Sleep -Seconds 5
     } while ([DateTime]::UtcNow -lt $deadline)
-    throw "Plex did not report version $ExpectedVersion after the update."
+    $observed = if ($lastObservedVersion) { $lastObservedVersion } else { "no version" }
+    throw "Plex did not report a version compatible with $ExpectedVersion after the update (last observed: $observed)."
 }
 
 function Assert-StackHealthy {
@@ -142,7 +154,7 @@ try {
     $installed = Get-InstalledVersion
     $release = Get-LatestRelease
     $latest = [string]$release.version
-    $updateAvailable = (Get-CoreVersion $installed) -ne (Get-CoreVersion $latest)
+    $updateAvailable = -not (Test-PlexVersionMatch -ActualVersion $installed -ExpectedVersion $latest)
     $resultName = if ($updateAvailable) { "update_available" } else { "current" }
     $wasRunning = [bool](Get-Process -Name "Plex Media Server" -ErrorAction SilentlyContinue)
 
@@ -164,7 +176,7 @@ try {
         }
 
         $installed = Get-InstalledVersion
-        if ((Get-CoreVersion $installed) -ne (Get-CoreVersion $latest)) { throw "Plex registry version is $installed after installing $latest." }
+        if (-not (Test-PlexVersionMatch -ActualVersion $installed -ExpectedVersion $latest)) { throw "Plex registry version is $installed after installing $latest." }
         if ($wasRunning -and -not (Get-Process -Name "Plex Media Server" -ErrorAction SilentlyContinue)) {
             Start-Process -FilePath $Executable -WindowStyle Hidden
         }

@@ -14,7 +14,7 @@ Homarr does not acquire media, download torrents, import files, write subtitles,
 | Container name | `homarr` |
 | Image | `ghcr.io/homarr-labs/homarr:latest` |
 | Current image label | `main` |
-| Current application release | Unknown; image label is `main` and source revision is `60c602072dea54f371cb923ae4828bed2496c38d` |
+| Current application release | Unknown; image label is `main` and source revision is `d73a8b95a0f568e1799fa9d2994f50377a5ddf6f` |
 | Compose file | `C:\plex-server\docker-compose.media.yml` |
 | Config/data path | `C:\media-stack\config\homarr` |
 | Web UI | `http://localhost:7575` |
@@ -87,6 +87,46 @@ The `Plex` board is the configured home board for the current Homarr user. It wa
 Unpackerr is not listed as a primary app tile because this deployment does not expose a normal Web UI for it. Track it through Docker status, logs, or a future controlled monitoring path.
 
 ## Update History
+
+### 2026-11-30
+
+- Refreshed the `main` image from source revision `3b75f5832ebe3873516546343200dd97cbe61aea` to `d73a8b95a0f568e1799fa9d2994f50377a5ddf6f` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-11-23
+
+- Refreshed the `main` image from source revision `4abc7d39f3b3837e341d416601d1bd3bbfbff88a` to `3b75f5832ebe3873516546343200dd97cbe61aea` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-11-16
+
+- Refreshed the `main` image from source revision `0ee12537fb285e6c7795a383189a202d319a246e` to `4abc7d39f3b3837e341d416601d1bd3bbfbff88a` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-11-09
+
+- Refreshed the `main` image from source revision `df8d03b13452bb50c55a424187e1fa188ab510d2` to `0ee12537fb285e6c7795a383189a202d319a246e` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-11-02
+
+- Refreshed the `main` image from source revision `49b3a3029cb90b1a4a0bdaed2067bfbf9f82c9d2` to `df8d03b13452bb50c55a424187e1fa188ab510d2` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-10-26
+
+- Refreshed the `main` image from source revision `496547183f8b967eb7644058f81fe2149884df4a` to `49b3a3029cb90b1a4a0bdaed2067bfbf9f82c9d2` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-10-17
+
+- Refreshed the `main` image from source revision `3d4150e59f600876b7e308f857b2f21572b75348` to `496547183f8b967eb7644058f81fe2149884df4a` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
+
+### 2026-10-12
+
+- Refreshed the `main` image from source revision `60c602072dea54f371cb923ae4828bed2496c38d` to `3d4150e59f600876b7e308f857b2f21572b75348` and recreated only Homarr with existing persistent data. Service and stack health verification passed.
+- The mutable image label remains `main`; the application release remains unknown and was not inferred from the image revision. Official application update notes were not queried because no application-version change could be established.
 
 ### 2026-10-05
 

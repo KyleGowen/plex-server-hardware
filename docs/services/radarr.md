@@ -11,7 +11,7 @@ Radarr manages movie acquisition and imports. It monitors wanted movies, evaluat
 | Deployment | Docker container |
 | Container name | `radarr` |
 | Image | `lscr.io/linuxserver/radarr:latest` |
-| Current version | `6.4.4.10685` (`6.4.4.10685-ls319`) |
+| Current version | `7.0.3.10918` (`7.0.3.10918-ls329`) |
 | Compose file | `C:\plex-server\docker-compose.media.yml` |
 | Config path | `C:\media-stack\config\radarr` |
 | Web UI | `http://localhost:7878` |
@@ -88,6 +88,46 @@ Prowlarr remains the active indexer layer for Radarr. Jackett is not part of the
 As of 2026-09-03, MoreThanTV is disabled in Prowlarr and no longer synced to Radarr; expect Radarr searches to depend on SpeedCD unless another healthy indexer is added.
 
 ## Update History
+
+### 2026-11-30
+
+- Refreshed image build `7.0.3.10918-ls328` to `7.0.3.10918-ls329`; application version remained `7.0.3.10918`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-16
+
+- Updated Radarr from `6.4.4.10685-ls326` to `7.0.3.10918-ls328`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- [Official v7.0.3.10918 release notes](https://github.com/Radarr/Radarr/releases/tag/v7.0.3.10918) include the .NET 10-based v7 line, OIDC and Trakt Smart List support, improved media-stream details and import diagnostics, qBittorrent single-file import fixes, and fixes for IMDb matching, interactive search, release-title decoding, and removed-download cleanup.
+
+### 2026-11-09
+
+- Refreshed image build `6.4.4.10685-ls325` to `6.4.4.10685-ls326`; application version remained `6.4.4.10685`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-02
+
+- Refreshed image build `6.4.4.10685-ls324` to `6.4.4.10685-ls325`; application version remained `6.4.4.10685`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-26
+
+- Refreshed image build `6.4.4.10685-ls322` to `6.4.4.10685-ls324`; application version remained `6.4.4.10685`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-19
+
+- Refreshed image build `6.4.4.10685-ls321` to `6.4.4.10685-ls322`; application version remained `6.4.4.10685`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-17
+
+- Refreshed image build `6.4.4.10685-ls320` to `6.4.4.10685-ls321`; application version remained `6.4.4.10685`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-12
+
+- Refreshed image build `6.4.4.10685-ls319` to `6.4.4.10685-ls320`; application version remained `6.4.4.10685`. Recreated only Radarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
 
 ### 2026-10-05
 

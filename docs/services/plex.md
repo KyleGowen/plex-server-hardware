@@ -9,7 +9,7 @@ Plex is the native Windows media server. It owns the media libraries, metadata, 
 | Item | Value |
 |---|---|
 | Deployment | Native Windows application |
-| Observed version | `Plex Media Server 1.43.3.10896 (x64)` |
+| Observed version | `Plex Media Server 1.43.6.11212-fa660d0cd (x64)` |
 | Observed data path | `C:\Users\Kyle\AppData\Local\Plex Media Server` |
 | Local Web UI | `http://localhost:32400/web` |
 | Update service | `PlexUpdateService` observed running |
@@ -49,3 +49,10 @@ Plex is the native Windows media server. It owns the media libraries, metadata, 
 - Confirm current library paths against drive letters.
 - Confirm hardware transcoding after the random-crash issue is understood.
 - Confirm remote access once system stability is acceptable.
+
+## Update History
+
+### 2026-12-02
+
+- Updated Plex Media Server from `1.43.3.10896` to `1.43.6.11212-fa660d0cd` with the checksum-verified official Windows x64 installer.
+- Verified the installed registry and executable version `1.43.6.11212`, running `/identity` version `1.43.6.11212-fa660d0cd`, and a successful no-op helper rerun. No library refresh, scan, metadata change, or media operation was performed.

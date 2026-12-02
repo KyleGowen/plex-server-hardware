@@ -13,7 +13,7 @@ Bazarr missing counts are about subtitles, not missing media files.
 | Deployment | Docker container |
 | Container name | `bazarr` |
 | Image | `lscr.io/linuxserver/bazarr:latest` |
-| Current version | `1.6.2` (`v1.6.2-ls366`) |
+| Current version | `1.6.2` (`v1.6.2-ls374`) |
 | Compose file | `C:\plex-server\docker-compose.media.yml` |
 | Config path | `C:\media-stack\config\bazarr` |
 | Database | `C:\media-stack\config\bazarr\db\bazarr.db` |
@@ -80,6 +80,46 @@ Verified controlled downloads:
 - Keep Bazarr, Sonarr, Radarr, and provider credentials out of repo docs and logs.
 
 ## Update History
+
+### 2026-11-30
+
+- Refreshed image build `v1.6.2-ls373` to `v1.6.2-ls374`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-23
+
+- Refreshed image build `v1.6.2-ls372` to `v1.6.2-ls373`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-16
+
+- Refreshed image build `v1.6.2-ls371` to `v1.6.2-ls372`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-09
+
+- Refreshed image build `v1.6.2-ls370` to `v1.6.2-ls371`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-11-02
+
+- Refreshed image build `v1.6.2-ls369` to `v1.6.2-ls370`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-26
+
+- Refreshed image build `v1.6.2-ls368` to `v1.6.2-ls369`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-17
+
+- Refreshed image build `v1.6.2-ls367` to `v1.6.2-ls368`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
+
+### 2026-10-12
+
+- Refreshed image build `v1.6.2-ls366` to `v1.6.2-ls367`; application version remained `v1.6.2`. Recreated only Bazarr and passed service and stack health verification; the helper updated the version ledger.
+- Official application update notes were not queried because the application version did not change.
 
 ### 2026-09-28
 
