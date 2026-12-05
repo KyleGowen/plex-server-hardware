@@ -18,6 +18,8 @@ Catalog the skills available for this project and what they can do. Use this fil
 | `cleanup-temp-installers` | `skills/cleanup-temp-installers` and installed at `C:\Users\Kyle\.codex\skills\cleanup-temp-installers` | Deletes stale installer payloads from fixed Temp cache roots | Scheduled monthly cleanup or an explicit request to remove abandoned WinGet/Docker Desktop installer downloads | Applies a 24-hour age gate, skips locked files, and reports every deletion and its size in a Markdown table |
 | `add-media-to-plex` | `tools/codex-skills/add-media-to-plex` and installed at `C:\Users\Kyle\.codex\skills\add-media-to-plex` | Mutates Arr state and can trigger searches | User asks to add/search/download a movie or show for Plex | Uses Radarr/Sonarr helper lookup first, compact output by default, and deeper queue detail only for troubleshooting |
 | `plex-collection-curator` | `skills/plex-collection-curator` and installed at `C:\Users\Kyle\.codex\skills\plex-collection-curator` | Mutates Plex/Arr only in selected modes | User asks to audit, create, update, fill, or posterize a Plex collection | Chooses the smallest mode implied by wording; complete mode only when explicitly requested |
+| `plex-movie-poster-repair` | `skills/plex-movie-poster-repair` and installed at `C:\Users\Kyle\.codex\skills\plex-movie-poster-repair` | Read-only until explicit poster selection, then changes one Plex poster | User asks to find or repair the next missing, corrupt, or low-resolution movie poster | Shows the installed poster and resolution, pitches exactly two collection-aware TPDb options, offers two generated custom alternatives on request, supports repitches, and verifies the chosen override |
+| `plex-tv-poster-repair` | `skills/plex-tv-poster-repair` and installed at `C:\Users\Kyle\.codex\skills\plex-tv-poster-repair` | Read-only until explicit poster selection, then changes the selected show/season poster family | User asks to find or repair the next missing, corrupt, or low-resolution TV or season poster | Shows the installed show/season poster and resolution, pitches exactly two collection-aware TPDb options, offers two generated custom alternatives, favors single-season matching repairs, and uses complete season sets when multiple seasons are affected |
 
 # Service Update Skills
 
@@ -124,6 +126,8 @@ General Temp content, application data, Docker data, Plex data, media, and Windo
   - `skills\arr-current-downloads` -> `C:\Users\Kyle\.codex\skills\arr-current-downloads`
   - `skills\plex-stack-health-check` -> `C:\Users\Kyle\.codex\skills\plex-stack-health-check`
   - `skills\plex-collection-curator` -> `C:\Users\Kyle\.codex\skills\plex-collection-curator`
+  - `skills\plex-movie-poster-repair` -> `C:\Users\Kyle\.codex\skills\plex-movie-poster-repair`
+  - `skills\plex-tv-poster-repair` -> `C:\Users\Kyle\.codex\skills\plex-tv-poster-repair`
   - `tools\codex-skills\add-media-to-plex` -> `C:\Users\Kyle\.codex\skills\add-media-to-plex`
   - `tools\codex-skills\media-internet-search` -> `C:\Users\Kyle\.codex\skills\media-internet-search`
   - `tools\codex-skills\overnight-media-audit` -> `C:\Users\Kyle\.codex\skills\overnight-media-audit`
