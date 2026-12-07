@@ -15,9 +15,21 @@ Run `scripts/Find-FirstTvPosterIssue.ps1` first using PowerShell 7, which suppor
 pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "skills\plex-tv-poster-repair\scripts\Find-FirstTvPosterIssue.ps1"
 ```
 
-Use its single `Candidate`, `AffectedSeasonCount`, and `SeasonPosters`. If the helper fails, report the short failure and stop. If it returns no candidate, report that no missing, corrupt, or low-resolution show/season poster was found.
+Use its single `Candidate`, `AffectedSeasonCount`, and `SeasonPosters`. The scanner automatically excludes an entire show family when any show or season pitch for it is waiting for the user's decision. If the helper fails, report the short failure and stop. If it returns no candidate and `SkippedPendingCount` is greater than zero, report that there is no new eligible show and identify the already-pitched shows still awaiting approval; do not repitch them. If it returns no candidate and nothing was skipped, report that no missing, corrupt, or low-resolution show/season poster was found.
 
 Plex may serve WebP poster bytes with an `image/jpeg` header. The scanner measures the original WebP canvas and checks that Plex can render it. Use the original dimensions for the threshold, even if Plex generates a preview at another size.
+
+## Pending Approval Queue
+
+The durable pending ledger is local runtime state, not project documentation. A show family stays in it while its show-cover, season, whole-family, repitch, or custom-art pitch awaits the user's decision. Do not remove it merely because another scheduled run starts.
+
+Only after both options are ready, immediately before returning a discovery pitch, record the candidate's parent show identity:
+
+```powershell
+pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "skills\plex-tv-poster-repair\scripts\Update-TvPosterApprovalState.ps1" -Action Add -ParentRatingKey <parentRatingKey> -ShowTitle "<showTitle>" -Year "<year>" -CandidateRatingKey <ratingKey> -CandidateKind <ShowOrSeason> -SeasonIndex <seasonIndex>
+```
+
+Omit `-SeasonIndex` for a show-cover candidate. If recording fails, report the short failure instead of returning a pitch that would be repeated. A repitch or custom-generation request for an already-pending show continues the same entry. When the user responds to an existing pitch, continue that exact show family from the conversation; do not run discovery and switch to a new candidate.
 
 ## Show The Current Poster
 
@@ -54,7 +66,7 @@ After the two pitches, offer these actions:
 2. Apply option 2.
 3. Generate two custom poster alternatives.
 
-Do not change Plex until the user selects option 1 or 2. If the user asks to repitch both, replace both choices; if they ask to repitch one, preserve the other and replace only the requested choice. A repitch still presents exactly two replacement options.
+Do not change Plex until the user selects option 1 or 2. If the user asks to repitch both, replace both choices; if they ask to repitch one, preserve the other and replace only the requested choice. A repitch still presents exactly two replacement options and remains pending in the approval queue.
 
 ## Generate Custom Alternatives
 
@@ -74,5 +86,13 @@ After explicit selection, match the exact show/year and season indexes again. Ap
 For selected generated artwork, upload the chosen local PNG/JPEG as the binary body of the Plex poster endpoint with the correct image content type. In whole-set mode, require explicit approval of the completed generated family before uploading any member.
 
 Use the local Plex token at runtime and never print or store it. Verify every expected rating key in one read-only Plex SQLite query: each `metadata_items.user_thumb_url` must be `upload://posters/...`. Also verify Plex serves each changed poster at the expected adequate dimensions.
+
+Only after every selected poster change and verification succeeds, remove the show family from the pending queue:
+
+```powershell
+pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "skills\plex-tv-poster-repair\scripts\Update-TvPosterApprovalState.ps1" -Action Remove -ParentRatingKey <parentRatingKey>
+```
+
+Keep it pending if application or verification fails so the user's unresolved decision is not lost.
 
 Update applicable collection records and the tracked `tv-shows/` record with set details, changed seasons, and the current `Updated at` date. Do not refresh libraries, edit unrelated metadata, or invoke Arr/qBittorrent.

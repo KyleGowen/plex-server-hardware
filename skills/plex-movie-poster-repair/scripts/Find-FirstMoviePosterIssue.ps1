@@ -5,7 +5,8 @@ param(
     [int]$MinimumWidth = 600,
     [int]$MinimumHeight = 900,
     [ValidateRange(1, 16)]
-    [int]$ThrottleLimit = 8
+    [int]$ThrottleLimit = 8,
+    [string]$PendingApprovalPath = (Join-Path $env:LOCALAPPDATA 'Codex\PlexPosterRepair\movie-pending-approvals.json')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,6 +16,25 @@ $baseUri = 'http://127.0.0.1:32400'
 
 if (-not (Test-Path -LiteralPath $tokenPath)) {
     throw 'Plex token file is missing.'
+}
+
+$pendingApprovals = @()
+if (Test-Path -LiteralPath $PendingApprovalPath) {
+    try {
+        $pendingJson = Get-Content -Raw -LiteralPath $PendingApprovalPath
+        if (-not [string]::IsNullOrWhiteSpace($pendingJson)) {
+            $pendingApprovals = @(ConvertFrom-Json -InputObject $pendingJson)
+        }
+    } catch {
+        throw 'Movie poster pending-approval state is unreadable.'
+    }
+}
+
+$pendingByRatingKey = @{}
+foreach ($entry in $pendingApprovals) {
+    if (-not [string]::IsNullOrWhiteSpace([string]$entry.RatingKey)) {
+        $pendingByRatingKey[[string]$entry.RatingKey] = $entry
+    }
 }
 
 $token = (Get-Content -Raw -LiteralPath $tokenPath).Trim()
@@ -91,7 +111,18 @@ $scan = @($items | ForEach-Object -Parallel {
 
 $rank = @{ 'Missing'=0; 'Corrupt/unreadable'=1; 'Low resolution'=2 }
 $problems = @($scan | Where-Object Status -ne 'OK' | Sort-Object @{Expression={$rank[$_.Status]}}, Title, Year)
-$candidate = $problems | Select-Object -First 1
+$skippedPendingApprovals = @($problems | Where-Object {
+    $pending = $pendingByRatingKey[[string]$_.RatingKey]
+    $null -ne $pending -and
+        [string]$pending.Title -eq [string]$_.Title -and
+        [string]$pending.Year -eq [string]$_.Year
+})
+$candidate = $problems | Where-Object {
+    $pending = $pendingByRatingKey[[string]$_.RatingKey]
+    $null -eq $pending -or
+        [string]$pending.Title -ne [string]$_.Title -or
+        [string]$pending.Year -ne [string]$_.Year
+} | Select-Object -First 1
 
 if ($candidate) {
     [xml]$metadata = (Invoke-WebRequest -UseBasicParsing -Uri "$baseUri/library/metadata/$($candidate.RatingKey)?X-Plex-Token=$([uri]::EscapeDataString($token))" -TimeoutSec 30).Content
@@ -131,5 +162,9 @@ if ($candidate) {
         CorruptUnreadable = @($scan | Where-Object Status -eq 'Corrupt/unreadable').Count
         LowResolution = @($scan | Where-Object Status -eq 'Low resolution').Count
     }
+    PendingApprovalPath = $PendingApprovalPath
+    PendingApprovalCount = $pendingApprovals.Count
+    SkippedPendingCount = $skippedPendingApprovals.Count
+    SkippedPendingApprovals = @($skippedPendingApprovals | Select-Object Kind, Title, Year, RatingKey, Status)
     Candidate = $candidate
 } | ConvertTo-Json -Depth 8

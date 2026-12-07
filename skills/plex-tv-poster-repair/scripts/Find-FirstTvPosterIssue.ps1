@@ -5,7 +5,8 @@ param(
     [int]$MinimumWidth = 600,
     [int]$MinimumHeight = 900,
     [ValidateRange(1, 16)]
-    [int]$ThrottleLimit = 8
+    [int]$ThrottleLimit = 8,
+    [string]$PendingApprovalPath = (Join-Path $env:LOCALAPPDATA 'Codex\PlexPosterRepair\tv-pending-approvals.json')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,6 +16,25 @@ $baseUri = 'http://127.0.0.1:32400'
 
 if (-not (Test-Path -LiteralPath $tokenPath)) {
     throw 'Plex token file is missing.'
+}
+
+$pendingApprovals = @()
+if (Test-Path -LiteralPath $PendingApprovalPath) {
+    try {
+        $pendingJson = Get-Content -Raw -LiteralPath $PendingApprovalPath
+        if (-not [string]::IsNullOrWhiteSpace($pendingJson)) {
+            $pendingApprovals = @(ConvertFrom-Json -InputObject $pendingJson)
+        }
+    } catch {
+        throw 'TV poster pending-approval state is unreadable.'
+    }
+}
+
+$pendingByParentRatingKey = @{}
+foreach ($entry in $pendingApprovals) {
+    if (-not [string]::IsNullOrWhiteSpace([string]$entry.ParentRatingKey)) {
+        $pendingByParentRatingKey[[string]$entry.ParentRatingKey] = $entry
+    }
 }
 
 $token = (Get-Content -Raw -LiteralPath $tokenPath).Trim()
@@ -95,7 +115,18 @@ $scan = @($items | ForEach-Object -Parallel {
 $rank = @{ 'Missing'=0; 'Corrupt/unreadable'=1; 'Low resolution'=2 }
 $kindRank = @{ 'Show'=0; 'Season'=1 }
 $problems = @($scan | Where-Object Status -ne 'OK' | Sort-Object @{Expression={$rank[$_.Status]}}, ShowTitle, @{Expression={$kindRank[$_.Kind]}}, SeasonIndex)
-$candidate = $problems | Select-Object -First 1
+$skippedPendingApprovals = @($problems | Where-Object {
+    $pending = $pendingByParentRatingKey[[string]$_.ParentRatingKey]
+    $null -ne $pending -and
+        [string]$pending.ShowTitle -eq [string]$_.ShowTitle -and
+        [string]$pending.Year -eq [string]$_.Year
+})
+$candidate = $problems | Where-Object {
+    $pending = $pendingByParentRatingKey[[string]$_.ParentRatingKey]
+    $null -eq $pending -or
+        [string]$pending.ShowTitle -ne [string]$_.ShowTitle -or
+        [string]$pending.Year -ne [string]$_.Year
+} | Select-Object -First 1
 $seasonPosters = @()
 $affectedSeasonCount = 0
 
@@ -141,6 +172,10 @@ $strategy = if (-not $candidate) { 'None' } elseif ($candidate.Kind -eq 'Show') 
         CorruptUnreadable = @($scan | Where-Object Status -eq 'Corrupt/unreadable').Count
         LowResolution = @($scan | Where-Object Status -eq 'Low resolution').Count
     }
+    PendingApprovalPath = $PendingApprovalPath
+    PendingApprovalCount = $pendingApprovals.Count
+    SkippedPendingCount = $skippedPendingApprovals.Count
+    SkippedPendingApprovals = @($skippedPendingApprovals | Select-Object Kind, ShowTitle, Title, Year, SeasonIndex, ParentRatingKey, RatingKey, Status)
     Candidate = $candidate
     AffectedSeasonCount = $affectedSeasonCount
     Strategy = $strategy

@@ -15,9 +15,21 @@ Run `scripts/Find-FirstMoviePosterIssue.ps1` first. The scanner requires PowerSh
 pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "skills\plex-movie-poster-repair\scripts\Find-FirstMoviePosterIssue.ps1"
 ```
 
-Use its single `Candidate`. If the helper fails, report the short failure and stop. If it returns no candidate, report that no missing, corrupt, or low-resolution movie poster was found.
+Use its single `Candidate`. The scanner automatically excludes movies that already have a pitch waiting for the user's decision. If the helper fails, report the short failure and stop. If it returns no candidate and `SkippedPendingCount` is greater than zero, report that there is no new eligible movie and identify the already-pitched movies still awaiting approval; do not repitch them. If it returns no candidate and nothing was skipped, report that no missing, corrupt, or low-resolution movie poster was found.
 
 Plex may serve WebP poster bytes with an `image/jpeg` header. The scanner measures the original WebP canvas and checks that Plex can render it. Use the original dimensions for the threshold, even if Plex generates a preview at another size.
+
+## Pending Approval Queue
+
+The durable pending ledger is local runtime state, not project documentation. A movie stays in it while its pitch, repitch, or custom alternatives await the user's decision. Do not remove it merely because another scheduled run starts.
+
+Only after both options are ready, immediately before returning a discovery pitch, record the candidate:
+
+```powershell
+pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "skills\plex-movie-poster-repair\scripts\Update-MoviePosterApprovalState.ps1" -Action Add -RatingKey <ratingKey> -Title "<title>" -Year "<year>"
+```
+
+If recording fails, report the short failure instead of returning a pitch that would be repeated. A repitch or custom-generation request for an already-pending movie continues the same entry. When the user responds to an existing pitch, continue that exact movie from the conversation; do not run discovery and switch to a new candidate.
 
 ## Show The Current Poster
 
@@ -48,7 +60,7 @@ After the two pitches, offer these actions:
 2. Apply option 2.
 3. Generate two custom poster alternatives.
 
-Do not change Plex until the user selects option 1 or 2. If the user asks to repitch both, replace both choices; if they ask to repitch one, preserve the other and replace only the requested choice. A repitch still presents exactly two replacement options.
+Do not change Plex until the user selects option 1 or 2. If the user asks to repitch both, replace both choices; if they ask to repitch one, preserve the other and replace only the requested choice. A repitch still presents exactly two replacement options and remains pending in the approval queue.
 
 ## Generate Custom Alternatives
 
@@ -68,5 +80,13 @@ Use the local Plex token at runtime and never print or store it. Verify both:
 
 1. `metadata_items.user_thumb_url` is an `upload://posters/...` value using Plex SQLite read-only.
 2. Plex serves the selected poster at the expected adequate dimensions.
+
+Only after the poster change and both verifications succeed, remove the movie from the pending queue:
+
+```powershell
+pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "skills\plex-movie-poster-repair\scripts\Update-MoviePosterApprovalState.ps1" -Action Remove -RatingKey <ratingKey>
+```
+
+Keep it pending if application or verification fails so the user's unresolved decision is not lost.
 
 Update every applicable collection record's poster history and `Updated at` date when the movie is using a tracked collection set. Do not refresh libraries, edit unrelated metadata, or invoke Arr/qBittorrent.
