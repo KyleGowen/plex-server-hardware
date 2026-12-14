@@ -97,3 +97,52 @@ The baseline review processed the following 11 CSV files and their same-stem JSO
 <!-- thermal-evidence-file:v1 name="libre-sensors-20261115-202119-f83cb189.csv" sha256="561ACB0D2BF24DC677FD521E61EC75B2305252C3CDE6AE678A3CFB44CFAA97D9" jsonl="libre-sensors-20261115-202119-f83cb189.jsonl" jsonl_length="1466410936" jsonl_mtime_utc="2026-11-17T04:21:20.3471343Z" -->
 <!-- thermal-evidence-file:v1 name="libre-sensors-20261116-202120-f83cb189.csv" sha256="5DA49730F2E322D71DD72DF9C1E6C890CE55162A93554A3016DD70DF5930CC0E" jsonl="libre-sensors-20261116-202120-f83cb189.jsonl" jsonl_length="1459420653" jsonl_mtime_utc="2026-11-18T04:21:21.9506924Z" -->
 <!-- thermal-evidence-file:v1 name="libre-sensors-20261117-202121-f83cb189.csv" sha256="5B9CA8832E41EBBA65B8B26E07729E5BD3D89F89472C89E814A4151C623064BF" jsonl="libre-sensors-20261117-202121-f83cb189.jsonl" jsonl_length="34917" jsonl_mtime_utc="2026-11-18T04:21:24.4615710Z" -->
+
+## Biweekly Thermal Evidence Update: 2026-12-13
+
+Processed 7 closed CSV capture file(s) and their same-stem JSONL copies (14.68 GiB total raw evidence). Active or recently modified files were excluded.
+
+### Capture Coverage
+
+- `2026-12-03T02:02:00.4749673-08:00` through `2026-12-06T02:01:48.3270523-08:00` (session `f01fd8e2`).
+- `2026-12-09T07:37:45.6556112-08:00` through `2026-12-11T02:44:07.3495050-08:00` (session `72ef9a43`).
+- `2026-12-11T02:46:26.7012802-08:00` through `2026-12-13T02:46:27.7007686-08:00` (session `2a8d457f`).
+
+### CPU And GPU
+
+| Sensor | Minimum | Average | Maximum | At/above 80 C | At/above 90 C |
+|---|---:|---:|---:|---:|---:|
+| CPU hottest core | 52.5 C | 92.3 C | 100.5 C | 85.9% | 72.2% |
+| GPU core | 52 C | 72.8 C | 89 C | 10.7% | 0% |
+| GPU hotspot | 62.3 C | 83.4 C | 100.1 C | 82.5% | 10.7% |
+
+### Drive Temperatures
+
+| Drive | Minimum | Average | Maximum | At/above 60 C | At/above 80 C |
+|---|---:|---:|---:|---:|---:|
+| Samsung SSD 840 EVO 250GB [S1DDNWAF903275D] | 47 C | 72.1 C | 81 C | 93.3% | 0% |
+| ST16000NE000-3UN101 [ZVTBPM4J] | 55 C | 77.6 C | 83 C | 99.7% | 40.6% |
+| ST20000NM000H-3KV103 [ZYD022FT] | 45 C | 66.3 C | 74 C | 91.5% | 0% |
+| ST20000NM000H-3KV103 [ZYD02EQ2] | 58 C | 79.7 C | 85 C | 99.9% | 69.5% |
+| ST20000NM000H-3KV103 [ZYD046SE] | 56 C | 76.7 C | 82 C | 99.8% | 19% |
+| ST20000NM000H-3KV103 [ZYE00444] | 57 C | 78.6 C | 86 C | 99.8% | 55.1% |
+| ST8000DM004-2CX188 [ZCT0QF7Y] | 48 C | 72.2 C | 79 C | 93% | 0% |
+| ST8000DM004-2CX188 [ZCT1AK4D] | 52 C | 75.3 C | 82 C | 93.8% | 15.2% |
+
+### Interpretation
+
+- Highest observed thermal reading: 100.5 in `CPU hottest core C` at `2026-12-03T02:02:32.2288162-08:00`.
+- Matching retained Kernel-Power 41, EventLog 6008, fatal WHEA-Logger 1, or HAL 15 events found inside these capture windows: 0.
+- Elevated temperatures establish a cooling condition but do not by themselves prove crash causation.
+
+### Processed Raw Evidence
+
+The following markers are the deletion authority for exact processed files after this summary is committed and verified on origin/main.
+
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261203-020200-f01fd8e2.csv" sha256="7EC5EC685445AA0B6E1D8E0A52D76864545A1F1846D775D244C0821A52ACFFA1" jsonl="libre-sensors-20261203-020200-f01fd8e2.jsonl" jsonl_length="1450602984" jsonl_mtime_utc="2026-12-04T10:02:02.0091032Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261204-020202-f01fd8e2.csv" sha256="50FAC9FCC56B50984C80963D21D144B2C5756513F8ECDD4DAEDF63A52381AC84" jsonl="libre-sensors-20261204-020202-f01fd8e2.jsonl" jsonl_length="1466060256" jsonl_mtime_utc="2026-12-05T10:02:03.9757307Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261205-020203-f01fd8e2.csv" sha256="46BAB793918AAB4285730CF69E7C3D2BB8FBD01B4592766432A3B2E3AB5887FF" jsonl="libre-sensors-20261205-020203-f01fd8e2.jsonl" jsonl_length="1454785996" jsonl_mtime_utc="2026-12-06T10:01:48.7672087Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261209-073745-72ef9a43.csv" sha256="254D337F30E8F816817E36A0DA49E6F3A5D27CA6BC53823C0A7DFA135C7F2504" jsonl="libre-sensors-20261209-073745-72ef9a43.jsonl" jsonl_length="1429731637" jsonl_mtime_utc="2026-12-10T15:37:47.5355736Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261210-073747-72ef9a43.csv" sha256="944BCDB892F1A94C9F43420C54714F985E2035FA9448E0C25B381DCA2EA88E17" jsonl="libre-sensors-20261210-073747-72ef9a43.jsonl" jsonl_length="1132259457" jsonl_mtime_utc="2026-12-11T10:44:08.2933589Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261211-024626-2a8d457f.csv" sha256="41613D20E8A2270F3673A215EA6D4F695E30452B76F2F3A9FFE9003EC82C9713" jsonl="libre-sensors-20261211-024626-2a8d457f.jsonl" jsonl_length="1618816832" jsonl_mtime_utc="2026-12-12T10:46:27.5309730Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261212-024627-2a8d457f.csv" sha256="BBA7080002701980F331AB41CC0CE5A02616F37262B0B7C95109CC820C5FABC5" jsonl="libre-sensors-20261212-024627-2a8d457f.jsonl" jsonl_length="1464621874" jsonl_mtime_utc="2026-12-13T10:46:28.5823233Z" -->
