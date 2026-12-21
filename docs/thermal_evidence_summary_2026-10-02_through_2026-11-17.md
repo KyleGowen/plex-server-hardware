@@ -146,3 +146,45 @@ The following markers are the deletion authority for exact processed files after
 <!-- thermal-evidence-file:v1 name="libre-sensors-20261210-073747-72ef9a43.csv" sha256="944BCDB892F1A94C9F43420C54714F985E2035FA9448E0C25B381DCA2EA88E17" jsonl="libre-sensors-20261210-073747-72ef9a43.jsonl" jsonl_length="1132259457" jsonl_mtime_utc="2026-12-11T10:44:08.2933589Z" -->
 <!-- thermal-evidence-file:v1 name="libre-sensors-20261211-024626-2a8d457f.csv" sha256="41613D20E8A2270F3673A215EA6D4F695E30452B76F2F3A9FFE9003EC82C9713" jsonl="libre-sensors-20261211-024626-2a8d457f.jsonl" jsonl_length="1618816832" jsonl_mtime_utc="2026-12-12T10:46:27.5309730Z" -->
 <!-- thermal-evidence-file:v1 name="libre-sensors-20261212-024627-2a8d457f.csv" sha256="BBA7080002701980F331AB41CC0CE5A02616F37262B0B7C95109CC820C5FABC5" jsonl="libre-sensors-20261212-024627-2a8d457f.jsonl" jsonl_length="1464621874" jsonl_mtime_utc="2026-12-13T10:46:28.5823233Z" -->
+
+## Biweekly Thermal Evidence Update: 2026-12-21
+
+Processed 2 closed CSV capture file(s) and their same-stem JSONL copies (2.08 GiB total raw evidence). Active or recently modified files were excluded.
+
+### Capture Coverage
+
+- `2026-12-13T02:46:30.6244589-08:00` through `2026-12-14T02:46:28.2160331-08:00` (session `2a8d457f`).
+
+### CPU And GPU
+
+| Sensor | Minimum | Average | Maximum | At/above 80 C | At/above 90 C |
+|---|---:|---:|---:|---:|---:|
+| CPU hottest core | 70.5 C | 91.6 C | 100.5 C | 86.4% | 67.5% |
+| GPU core | 68 C | 72.6 C | 92 C | 8% | 2.9% |
+| GPU hotspot | 78 C | 83.2 C | 102.7 C | 76.6% | 8% |
+
+### Drive Temperatures
+
+| Drive | Minimum | Average | Maximum | At/above 60 C | At/above 80 C |
+|---|---:|---:|---:|---:|---:|
+| Samsung SSD 840 EVO 250GB [S1DDNWAF903275D] | 68 C | 72 C | 82 C | 100% | 0.1% |
+| ST16000NE000-3UN101 [ZVTBPM4J] | 75 C | 77.7 C | 81 C | 100% | 19.6% |
+| ST20000NM000H-3KV103 [ZYD022FT] | 63 C | 66.1 C | 71 C | 100% | 0% |
+| ST20000NM000H-3KV103 [ZYD02EQ2] | 77 C | 79.7 C | 83 C | 100% | 56.4% |
+| ST20000NM000H-3KV103 [ZYD046SE] | 74 C | 76.7 C | 80 C | 100% | 0.3% |
+| ST20000NM000H-3KV103 [ZYE00444] | 76 C | 78.6 C | 84 C | 100% | 24.9% |
+| ST8000DM004-2CX188 [ZCT0QF7Y] | 68 C | 72 C | 77 C | 100% | 0% |
+| ST8000DM004-2CX188 [ZCT1AK4D] | 71 C | 75.3 C | 81 C | 100% | 10.7% |
+
+### Interpretation
+
+- Highest observed thermal reading: 102.7 in `GPU hotspot C` at `2026-12-13T21:03:56.4341445-08:00`.
+- Matching retained Kernel-Power 41, EventLog 6008, fatal WHEA-Logger 1, or HAL 15 events found inside these capture windows: 0.
+- Elevated temperatures establish a cooling condition but do not by themselves prove crash causation.
+
+### Processed Raw Evidence
+
+The following markers are the deletion authority for exact processed files after this summary is committed and verified on origin/main.
+
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261213-024628-2a8d457f.csv" sha256="B6F628291BCB6E54BBFDF6AEDEC213C9D0D100502D6DF16CDCBEFB9A0D27C0CA" jsonl="libre-sensors-20261213-024628-2a8d457f.jsonl" jsonl_length="1419419217" jsonl_mtime_utc="2026-12-14T10:46:30.1782003Z" -->
+<!-- thermal-evidence-file:v1 name="libre-sensors-20261214-024630-2a8d457f.csv" sha256="AF99558BF81B673E4EB0F223B8120D6F41EA9B6F2F763F6F0709D7ABDD063F0E" jsonl="libre-sensors-20261214-024630-2a8d457f.jsonl" jsonl_length="0" jsonl_mtime_utc="2026-12-14T10:46:30.2032044Z" -->
