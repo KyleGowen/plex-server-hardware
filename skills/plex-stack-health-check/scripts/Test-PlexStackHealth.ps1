@@ -369,7 +369,6 @@ $expectedRunning = @(
     "bazarr",
     "tautulli",
     "uptime-kuma",
-    "homarr",
     "unpackerr"
 )
 
@@ -389,6 +388,14 @@ foreach ($name in $expectedRunning) {
     $state = if ($status -match '^(Up)\b') { "PASS" } else { "FAIL" }
     Add-Check "Expected containers" $name $state "Image=$($row.Image); Status=$status; Ports=$($row.Ports)" @(
         "Matched docker ps row: Name=$($row.Names); Image=$($row.Image); Status=$status; Ports=$($row.Ports); ID=$($row.ID)"
+    )
+}
+
+if ($containerMap.ContainsKey("homarr")) {
+    $homarr = $containerMap["homarr"]
+    $homarrStatus = if ([string]$homarr.Status -match '^Up\b') { "WARN" } else { "INFO" }
+    Add-Check "Optional containers" "homarr" $homarrStatus "Homarr is disabled by default. Status=$($homarr.Status)." @(
+        "Only start the homarr profile when the dashboard is requested."
     )
 }
 
@@ -415,7 +422,7 @@ $servicePorts = @(
     @{ Name = "Bazarr Web UI"; Env = "BAZARR_PORT"; Default = "6767"; Container = "bazarr"; Required = $true },
     @{ Name = "Tautulli Web UI"; Env = "TAUTULLI_PORT"; Default = "8181"; Container = "tautulli"; Required = $true },
     @{ Name = "Uptime Kuma Web UI"; Env = "UPTIME_KUMA_PORT"; Default = "3001"; Container = "uptime-kuma"; Required = $true },
-    @{ Name = "Homarr Web UI"; Env = "HOMARR_PORT"; Default = "7575"; Container = "homarr"; Required = $true },
+    @{ Name = "Homarr Web UI"; Env = "HOMARR_PORT"; Default = "7575"; Container = "homarr"; Required = $false },
     @{ Name = "qBittorrent Web UI"; Env = "QBITTORRENT_WEBUI_PORT"; Default = "8080"; Container = "native-qbittorrent"; Required = $true },
     @{ Name = "qBittorrent torrent TCP"; Env = "QBITTORRENT_TORRENT_PORT"; Default = "6881"; Container = "native-qbittorrent"; Required = $true },
     @{ Name = "Jackett Web UI"; Env = "JACKETT_PORT"; Default = "9117"; Container = "jackett"; Required = $false }

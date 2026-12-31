@@ -12,7 +12,8 @@ Current deployment:
 |---|---|
 | Plex | Native Windows install |
 | Media automation | Docker Compose stack |
-| Active Docker services | Sonarr, Radarr, Prowlarr, Bazarr, Tautulli, Uptime Kuma, Homarr, Unpackerr |
+| Active Docker services | Sonarr, Radarr, Prowlarr, Bazarr, Tautulli, Uptime Kuma, Unpackerr |
+| Dashboard | Homarr is stopped and excluded from default startup via the `homarr` profile |
 | Native Windows download client | qBittorrent |
 | Optional legacy service | Jackett via the `legacy-jackett` compose profile |
 | Storage model | Windows drive letters mounted into containers |

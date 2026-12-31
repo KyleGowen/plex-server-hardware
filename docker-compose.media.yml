@@ -104,6 +104,8 @@ services:
   homarr:
     image: ghcr.io/homarr-labs/homarr:latest
     container_name: homarr
+    profiles:
+      - homarr
     environment:
       - TZ=${TZ}
       - SECRET_ENCRYPTION_KEY=${HOMARR_SECRET_ENCRYPTION_KEY:?Set HOMARR_SECRET_ENCRYPTION_KEY in .env}
@@ -111,7 +113,7 @@ services:
       - ${MEDIA_STACK_CONFIG}/homarr:/appdata
     ports:
       - "${WEBUI_HOST_IP}:${HOMARR_PORT}:7575"
-    restart: unless-stopped
+    restart: "no"
 
   unpackerr:
     image: golift/unpackerr:latest

@@ -1,5 +1,11 @@
 # Homarr
 
+## Disabled on 2026-12-30
+
+Homarr is on hold. The stopped container, local image, app data and encryption key are retained. Normal Compose startup excludes the dashboard. The weekly updater skips stopped Homarr without pulling images or changing its version record.
+
+To resume on request, run `docker start homarr` for the existing container. If it needs to be recreated, run `docker compose -f docker-compose.media.yml --profile homarr up -d --no-deps homarr`. Both leave automatic restart off. Restore the temperature widget shortcut to the user's Startup folder if needed.
+
 ## Purpose
 
 Homarr is the local dashboard for the Plex ecosystem. It provides one browser landing page for the services that operate, monitor, and support the media server.
@@ -10,7 +16,7 @@ Homarr does not acquire media, download torrents, import files, write subtitles,
 
 | Item | Value |
 |---|---|
-| Deployment | Docker container |
+| Deployment | Stopped Docker container, optional `homarr` profile |
 | Container name | `homarr` |
 | Image | `ghcr.io/homarr-labs/homarr:latest` |
 | Current image label | `main` |
@@ -20,7 +26,7 @@ Homarr does not acquire media, download torrents, import files, write subtitles,
 | Web UI | `http://localhost:7575` |
 | Container port | `7575` |
 | Host port variable | `HOMARR_PORT=7575` |
-| Docker restart policy | `unless-stopped` |
+| Docker restart policy | `no` |
 | Added | 2026-06-01 |
 
 Homarr follows the stack's `WEBUI_HOST_IP` binding. The current local `.env` uses `WEBUI_HOST_IP=0.0.0.0`, so Homarr may be reachable from the LAN if Windows Firewall and network routing allow it. Do not expose Homarr directly to the public internet.
@@ -177,7 +183,7 @@ The Plex board includes local iframe temperature widgets for CPU, GPU, and drive
 | Panel script | `C:\plex-server\tools\homarr-temperature-panel\start-temperature-panel.ps1` |
 | Local URL | `http://127.0.0.1:8765` |
 | Data source | `C:\plex-server\docs\crash_logs\thermal\latest-sensors.json` |
-| Startup path | User Startup shortcut: `Plex Homarr Temperature Panel.lnk` |
+| Startup shortcut | Disabled and saved at `%LOCALAPPDATA%\Plex Homarr Temperature Panel.lnk` |
 | Homarr widgets | CPU temperature, GPU temperature, Drive temperatures |
 
 The panel does not collect sensors itself. It reads the existing thermal logger snapshot and marks the display stale if the snapshot is older than five minutes. The existing thermal logger remains the source of truth for CPU, GPU, and SMART drive temperatures.

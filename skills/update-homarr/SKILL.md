@@ -9,6 +9,8 @@ Use `GPT-5.6 Sol` with `medium` reasoning when selecting a model for this task. 
 
 ## Workflow
 
+Homarr is on hold. When the helper reports `skipped_disabled`, keep the container stopped and retain the existing image and ledger entry. Do not enable the profile or retry the update.
+
 1. For a check-only request, run `powershell -NoProfile -ExecutionPolicy Bypass -File skills\update-homarr\scripts\Update-DockerService.ps1 -ServiceName homarr -Json`.
 2. For an update request, run that command once with `-Apply`; it checks the digest before changing anything.
 3. When `updated` is true, read `docs/services/homarr.md`, then use `apply_patch` to update image/version details and append a dated update-history entry. The helper updates `docs/service_versions.json`.

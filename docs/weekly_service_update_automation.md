@@ -34,7 +34,7 @@ The local execution environment is intentional. The update helpers must reach na
 | Bazarr | `update-bazarr` | Docker | GPT-5.6 Sol, medium | Configured `latest` image; recreate Bazarr only |
 | Tautulli | `update-tautulli` | Docker | GPT-5.6 Sol, medium | Configured `latest` image; recreate Tautulli only |
 | Uptime Kuma | `update-uptime-kuma` | Docker | GPT-5.6 Sol, high | Remain on the approved v1 image line; v2 needs separate approval and migration planning |
-| Homarr | `update-homarr` | Docker | GPT-5.6 Sol, medium | Configured `latest` image; recreate Homarr only |
+| Homarr | `update-homarr` | Optional Docker profile | GPT-5.6 Sol, medium | Report `skipped_disabled` while stopped. Keep the existing image and ledger entry. Never start Homarr during maintenance. |
 | Unpackerr | `update-unpackerr` | Docker | GPT-5.6 Sol, medium | Configured `latest` image; recreate Unpackerr only and verify download storage |
 | Jackett | `update-jackett` | Optional Docker profile | GPT-5.6 Sol, medium | Pull the legacy image when changed while preserving its disabled state |
 

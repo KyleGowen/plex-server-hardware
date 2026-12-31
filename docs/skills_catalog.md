@@ -36,7 +36,7 @@ These skills check the configured stable release channel, apply an update only w
 | `update-bazarr` | Bazarr container | GPT-5.6 Sol, medium | Configured `latest` image; recreate Bazarr only |
 | `update-tautulli` | Tautulli container | GPT-5.6 Sol, medium | Configured `latest` image; recreate Tautulli only |
 | `update-uptime-kuma` | Uptime Kuma container | GPT-5.6 Sol, high | Stay on configured v1 line; v2 requires a separate migration approval |
-| `update-homarr` | Homarr container | GPT-5.6 Sol, medium | Configured `latest` image; recreate Homarr only |
+| `update-homarr` | Optional Homarr container | GPT-5.6 Sol, medium | Skip while stopped and retain the existing image |
 | `update-unpackerr` | Unpackerr container | GPT-5.6 Sol, medium | Configured `latest` image; recreate Unpackerr only |
 | `update-jackett` | Optional Jackett image | GPT-5.6 Sol, medium | Pull the legacy profile image without enabling a stopped service |
 

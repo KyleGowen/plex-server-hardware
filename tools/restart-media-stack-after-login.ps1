@@ -300,8 +300,7 @@ $checks = @(
     @{ Name = 'Bazarr'; Url = 'http://127.0.0.1:6767/' },
     @{ Name = 'qBittorrent'; Url = 'http://127.0.0.1:8080/' },
     @{ Name = 'Tautulli'; Url = 'http://127.0.0.1:8181/' },
-    @{ Name = 'Uptime Kuma'; Url = 'http://127.0.0.1:3001/' },
-    @{ Name = 'Homarr'; Url = 'http://127.0.0.1:7575/' }
+    @{ Name = 'Uptime Kuma'; Url = 'http://127.0.0.1:3001/' }
 )
 
 foreach ($check in $checks) {

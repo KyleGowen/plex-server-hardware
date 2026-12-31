@@ -21,9 +21,9 @@ $serviceSettings = @{
     "bazarr" = @{ Uri = "http://127.0.0.1:6767"; Optional = $false; Channel = "latest" }
     "tautulli" = @{ Uri = "http://127.0.0.1:8181"; Optional = $false; Channel = "latest" }
     "uptime-kuma" = @{ Uri = "http://127.0.0.1:3001"; Optional = $false; Channel = "major-v1" }
-    "homarr" = @{ Uri = "http://127.0.0.1:7575"; Optional = $false; Channel = "latest" }
+    "homarr" = @{ Uri = "http://127.0.0.1:7575"; Optional = $true; Profile = "homarr"; Channel = "latest" }
     "unpackerr" = @{ Uri = $null; Optional = $false; Channel = "latest" }
-    "jackett" = @{ Uri = "http://127.0.0.1:9117"; Optional = $true; Channel = "latest" }
+    "jackett" = @{ Uri = "http://127.0.0.1:9117"; Optional = $true; Profile = "legacy-jackett"; Channel = "latest" }
 }
 
 function Invoke-Captured {
@@ -51,7 +51,7 @@ function Invoke-Captured {
 
 function Get-ComposeImage {
     $arguments = @("compose", "-f", $ComposeFile)
-    if ($serviceSettings[$ServiceName].Optional) { $arguments += @("--profile", "legacy-jackett") }
+    if ($settings.Optional) { $arguments += @("--profile", $settings.Profile) }
     $arguments += @("config", "--format", "json")
     $result = Invoke-Captured -FilePath "docker" -Arguments $arguments
     $config = $result.Output | ConvertFrom-Json
@@ -252,38 +252,45 @@ try {
     }
     $before = Get-ContainerState
     $deployedDigest = if ($settings.Optional -and -not $before.Running) { Get-LocalDigest -ImageRef $imageRef } else { $before.ImageDigest }
-    $remoteDigest = Get-RemoteDigest -ImageRef $imageRef
-    $updateAvailable = ($deployedDigest -ne $remoteDigest)
-    $resultName = if ($updateAvailable) { "update_available" } else { "current" }
+    if ($ServiceName -eq "homarr" -and -not $before.Running) {
+        # Keep the current local image and skip registry checks and ledger writes.
+        $resultName = "skipped_disabled"
+        $finalDigest = $deployedDigest
+        if ($finalDigest) { $metadata = Get-ImageMetadata -ImageRef $imageRef }
+    } else {
+        $remoteDigest = Get-RemoteDigest -ImageRef $imageRef
+        $updateAvailable = ($deployedDigest -ne $remoteDigest)
+        $resultName = if ($updateAvailable) { "update_available" } else { "current" }
 
-    if ($Apply) {
-        if ($updateAvailable) {
-            $willRecreate = (-not $settings.Optional -or $before.Running)
-            if ($willRecreate) { Assert-StackHealthy }
-            $pullArgs = @("compose", "-f", $ComposeFile)
-            if ($settings.Optional) { $pullArgs += @("--profile", "legacy-jackett") }
-            $pullArgs += @("pull", $ServiceName)
-            Invoke-Captured -FilePath "docker" -Arguments $pullArgs | Out-Null
+        if ($Apply) {
+            if ($updateAvailable) {
+                $willRecreate = (-not $settings.Optional -or $before.Running)
+                if ($willRecreate) { Assert-StackHealthy }
+                $pullArgs = @("compose", "-f", $ComposeFile)
+                if ($settings.Optional) { $pullArgs += @("--profile", $settings.Profile) }
+                $pullArgs += @("pull", $ServiceName)
+                Invoke-Captured -FilePath "docker" -Arguments $pullArgs | Out-Null
 
-            if ($willRecreate) {
-                $upArgs = @("compose", "-f", $ComposeFile)
-                if ($settings.Optional) { $upArgs += @("--profile", "legacy-jackett") }
-                $upArgs += @("up", "-d", "--no-deps", $ServiceName)
-                Invoke-Captured -FilePath "docker" -Arguments $upArgs | Out-Null
+                if ($willRecreate) {
+                    $upArgs = @("compose", "-f", $ComposeFile)
+                    if ($settings.Optional) { $upArgs += @("--profile", $settings.Profile) }
+                    $upArgs += @("up", "-d", "--no-deps", $ServiceName)
+                    Invoke-Captured -FilePath "docker" -Arguments $upArgs | Out-Null
+                }
+                Assert-ServiceHealthy -ExpectedRunning $before.Running
+                if ($willRecreate) { Assert-StackHealthy }
+                $updated = $true
+                $resultName = if ($settings.Optional -and -not $before.Running) { "image_updated_service_left_disabled" } else { "updated" }
+            } else {
+                Assert-ServiceHealthy -ExpectedRunning $before.Running
             }
-            Assert-ServiceHealthy -ExpectedRunning $before.Running
-            if ($willRecreate) { Assert-StackHealthy }
-            $updated = $true
-            $resultName = if ($settings.Optional -and -not $before.Running) { "image_updated_service_left_disabled" } else { "updated" }
-        } else {
-            Assert-ServiceHealthy -ExpectedRunning $before.Running
         }
-    }
 
-    $finalDigest = if ($Apply) { Get-LocalDigest -ImageRef $imageRef } else { $deployedDigest }
-    if ($finalDigest) { $metadata = Get-ImageMetadata -ImageRef $imageRef }
-    if ($Apply) {
-        Update-Ledger -Metadata $metadata -ImageRef $imageRef -Digest $finalDigest -Updated $updated -Result $resultName
+        $finalDigest = if ($Apply) { Get-LocalDigest -ImageRef $imageRef } else { $deployedDigest }
+        if ($finalDigest) { $metadata = Get-ImageMetadata -ImageRef $imageRef }
+        if ($Apply) {
+            Update-Ledger -Metadata $metadata -ImageRef $imageRef -Digest $finalDigest -Updated $updated -Result $resultName
+        }
     }
 } catch {
     $originalError = $_
